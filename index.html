@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spacetown 2000 Entertainment | Music, Movies &amp; Fashion</title>
+
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link href="https://googleapis.com" rel="stylesheet" />
+
+  <script src="https://tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            canvas: '#070711',
+            card: '#111226',
+            elevated: '#191B36',
+            hairline: 'rgba(255, 255, 255, 0.14)',
+            ink: '#F8FAFC',
+            muted: '#A8B2D1',
+            magenta: '#FF2E93',
+            cyanGlow: '#00F0FF',
+            indigoBrand: '#6366F1',
+            indigoHover: '#818CF8',
+            violetGlow: '#8B5CF6',
+            lavenderMist: 'rgba(0, 240, 255, 0.12)',
+            terracotta: '#FF6B4A',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #070711;
+      background-image:
+        radial-gradient(circle at 10% 10%, rgba(255, 46, 147, 0.22), transparent 38%),
+        radial-gradient(circle at 88% 14%, rgba(0, 240, 255, 0.19), transparent 40%),
+        radial-gradient(circle at 55% 78%, rgba(139, 92, 246, 0.2), transparent 44%),
+        radial-gradient(circle at 82% 90%, rgba(255, 107, 74, 0.14), transparent 36%);
+      color: #F8FAFC;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    @keyframes meshDrift {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(24px, -18px, 0) scale(1.08); }
+    }
+    .ambient-orb {
+      animation: meshDrift 11s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes saturnFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .saturn-emblem {
+      animation: saturnFloat 6s ease-in-out infinite;
+      filter: drop-shadow(0 24px 48px rgba(0, 240, 255, 0.3)) drop-shadow(0 0 38px rgba(255, 46, 147, 0.25));
+    }
+
+    .gallery-card {
+      background: linear-gradient(160deg, rgba(25, 27, 54, 0.92), rgba(13, 14, 30, 0.97));
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 18px 40px -22px rgba(0, 0, 0, 0.78);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .gallery-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(0, 240, 255, 0.55);
+      box-shadow:
+        0 24px 52px -18px rgba(255, 46, 147, 0.32),
+        0 0 28px -10px rgba(0, 240, 255, 0.35);
+    }
+
+    .btn-vibrant {
+      background-image: linear-gradient(135deg, #FF2E93 0%, #8B5CF6 52%, #00F0FF 100%);
+      background-size: 180% 180%;
+      transition: background-position 0.35s ease, transform 0.2s ease, opacity 0.2s ease;
+    }
+    .btn-vibrant:hover {
+      background-position: 100% 50%;
+    }
+
+    .hero-reel {
+      opacity: 0;
+      transform: scale(1.05);
+      transition: opacity 1.3s ease-in-out, transform 6.5s ease-out;
+      will-change: opacity, transform;
+    }
+    .hero-reel.is-active {
+      opacity: 0.45;
+      transform: scale(1);
+    }
+
+    @keyframes reelProgress {
+      from { width: 0%; }
+      to { width: 100%; }
+    }
+    .reel-progress-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #FF2E93, #8B5CF6, #00F0FF);
+    }
+    .reel-tab.is-active .reel-progress-fill {
+      animation: reelProgress 5.5s linear forwards;
+    }
+    .reel-paused .reel-tab.is-active .reel-progress-fill {
+      animation-play-state: paused;
+    }
+  </style>
+</head>
+<body class="bg-canvas text-ink antialiased selection:bg-magenta selection:text-white">
+  <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+    <div class="ambient-orb absolute -top-24 -left-24 w-96 h-96 rounded-full bg-magenta/20 blur-3xl"></div>
+    <div class="ambient-orb absolute top-1/3 -right-24 w-[28rem] h-[28rem] rounded-full bg-cyanGlow/15 blur-3xl" style="animation-delay: -4s;"></div>
+    <div class="ambient-orb absolute -bottom-28 left-1/3 w-96 h-96 rounded-full bg-violetGlow/20 blur-3xl" style="animation-delay: -7s;"></div>
+  </div>
+
+  <!-- 1. STICKY NAVIGATION BAR -->
+  <header class="sticky top-0 z-50 bg-canvas/85 backdrop-blur-xl border-b border-hairline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-3 group focus:outline-none">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-slate-800 via-card to-slate-900 border border-slate-400/50 flex items-center justify-center group-hover:border-cyanGlow transition-colors shadow-lg shadow-cyanGlow/15">
+          <svg viewBox="0 0 120 80" class="w-10 h-7" fill="none" xmlns="http://w3.org" aria-label="Spacetown 2000 Saturn Mark">
+            <defs>
+              <linearGradient id="navSilver" x1="0" y1="0" x2="120" y2="80" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFFFFF" />
+                <stop offset="45%" stop-color="#CBD5E1" />
+                <stop offset="75%" stop-color="#64748B" />
+                <stop offset="100%" stop-color="#F8FAFC" />
+              </linearGradient>
+              <radialGradient id="navPlanet" cx="40%" cy="35%" r="60%">
+                <stop offset="0%" stop-color="#94A3B8" />
+                <stop offset="50%" stop-color="#334155" />
+                <stop offset="100%" stop-color="#0F172A" />
+              </radialGradient>
+            </defs>
+            <path d="M12 48 C10 34, 110 18, 108 32" stroke="url(#navSilver)" stroke-width="4" stroke-linecap="round" opacity="0.6" />
+            <circle cx="60" cy="40" r="21" fill="url(#navPlanet)" stroke="url(#navSilver)" stroke-width="2" />
+            <path d="M12 48 C15 62, 112 46, 108 32" stroke="url(#navSilver)" stroke-width="5.5" stroke-linecap="round" />
+            <polygon points="88,28 96,26 93,31 86,32" fill="#00F0FF" />
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <span class="block text-base sm:text-lg font-black tracking-tight bg-gradient-to-r from-white via-slate-200 to-slate-400 bg-clip-text text-transparent">
+            SPACETOWN 2000
+          </span>
+          <span class="block text-[10px] font-bold tracking-[0.28em] text-cyanGlow uppercase">
+            Entertainment
+          </span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-muted">
+        <a href="#music" class="hover:text-cyanGlow transition-colors">Music</a>
+        <a href="#movies" class="hover:text-magenta transition-colors">Movies</a>
+        <a href="#fashion" class="hover:text-terracotta transition-colors">Fashion &amp; Athletics</a>
+        <a href="#endorsements" class="hover:text-ink transition-colors">Talent</a>
+        <a href="#connect" class="hover:text-ink transition-colors">Connect</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button id="openCartBtn" type="button" class="btn-vibrant inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-white text-xs font-bold tracking-wide shadow-lg shadow-magenta/30">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <span>Cart</span>
+          <span id="cartCountBadge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-canvas/90 text-cyanGlow text-[11px] font-extrabold">0</span>
+        </button>
+
+        <button id="mobileMenuBtn" type="button" class="md:hidden p-2.5 rounded-full border border-hairline bg-card text-ink hover:border-indigoBrand transition-colors" aria-label="Toggle mobile menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileMenu" class="hidden md:hidden border-t border-hairline bg-card">
+      <div class="px-6 py-4 flex flex-col gap-3 text-sm font-medium text-ink">
+        <a href="#music" class="mobile-nav-link py-1 hover:text-cyanGlow">Music</a>
+        <a href="#movies" class="mobile-nav-link py-1 hover:text-magenta">Movies</a>
+        <a href="#fashion" class="mobile-nav-link py-1 hover:text-terracotta">Fashion &amp; Athletics</a>
+        <a href="#endorsements" class="mobile-nav-link py-1 hover:text-indigoHover">Talent</a>
+        <a href="#connect" class="mobile-nav-link py-1 hover:text-indigoHover">Connect</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 2. PARAMOUNT-STYLE CENTERPIECE SATURN HERO SECTION -->
+    <section class="relative min-h-[88vh] flex flex-col items-center justify-center overflow-hidden border-b border-hairline pt-10 pb-24">
+      <div class="absolute inset-0 bg-canvas overflow-hidden">
+        <video id="heroReel0" autoplay muted loop playsinline preload="auto" poster="https://unsplash.com" class="hero-reel is-active absolute inset-0 w-full h-full object-cover">
+          <source src="https://mixkit.co" type="video/mp4" />
+        </video>

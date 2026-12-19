@@ -3,35 +3,34 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Spacetown 2000 Entertainment | Music, Movies &amp; Fashion</title>
+  <title>Spacetown2000 Entertainment | Music, Movies &amp; Fashion</title>
 
-  <link rel="preconnect" href="https://googleapis.com" />
-  <link rel="preconnect" href="https://gstatic.com" crossorigin />
-  <link href="https://googleapis.com" rel="stylesheet" />
+  <!-- Typography: Inter & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet" />
 
-  <script src="https://tailwindcss.com"></script>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
-          colors: {
-            canvas: '#070711',
-            card: '#111226',
-            elevated: '#191B36',
-            hairline: 'rgba(255, 255, 255, 0.14)',
-            ink: '#F8FAFC',
-            muted: '#A8B2D1',
-            magenta: '#FF2E93',
-            cyanGlow: '#00F0FF',
-            indigoBrand: '#6366F1',
-            indigoHover: '#818CF8',
-            violetGlow: '#8B5CF6',
-            lavenderMist: 'rgba(0, 240, 255, 0.12)',
-            terracotta: '#FF6B4A',
-          },
           fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
             serif: ['Playfair Display', 'Georgia', 'serif'],
+          },
+          colors: {
+            canvas: '#060714',
+            card: '#0D1026',
+            elevated: '#151938',
+            ink: '#F8FAFC',
+            muted: '#A5B0CE',
+            hairline: '#252B56',
+            cyanGlow: '#22D3EE',
+            violetGlow: '#8B5CF6',
+            magenta: '#EC4899',
+            silver: '#CBD5E1',
           },
         },
       },
@@ -39,169 +38,890 @@
   </script>
 
   <style>
-    body {
-      background-color: #070711;
+    /* Cosmic-velvet ambient mesh background */
+    .cosmic-bg {
+      background-color: #060714;
       background-image:
-        radial-gradient(circle at 10% 10%, rgba(255, 46, 147, 0.22), transparent 38%),
-        radial-gradient(circle at 88% 14%, rgba(0, 240, 255, 0.19), transparent 40%),
-        radial-gradient(circle at 55% 78%, rgba(139, 92, 246, 0.2), transparent 44%),
-        radial-gradient(circle at 82% 90%, rgba(255, 107, 74, 0.14), transparent 36%);
-      color: #F8FAFC;
-      font-family: 'Inter', system-ui, sans-serif;
-      overflow-x: hidden;
+        radial-gradient(circle at 15% 15%, rgba(34, 211, 238, 0.14), transparent 42%),
+        radial-gradient(circle at 85% 20%, rgba(139, 92, 246, 0.18), transparent 46%),
+        radial-gradient(circle at 50% 85%, rgba(236, 72, 153, 0.12), transparent 50%);
     }
 
-    @keyframes meshDrift {
-      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-      50% { transform: translate3d(24px, -18px, 0) scale(1.08); }
-    }
-    .ambient-orb {
-      animation: meshDrift 11s ease-in-out infinite;
-      pointer-events: none;
+    /* Metallic Silver Studio Typography */
+    .silver-emblem-text {
+      background: linear-gradient(180deg, #FFFFFF 0%, #E2E8F0 40%, #94A3B8 78%, #F8FAFC 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 2px 10px rgba(226, 232, 240, 0.35));
     }
 
+    /* Saturn Studio Emblem subtle hover float */
     @keyframes saturnFloat {
       0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-8px); }
+      50% { transform: translateY(-7px); }
     }
-    .saturn-emblem {
-      animation: saturnFloat 6s ease-in-out infinite;
-      filter: drop-shadow(0 24px 48px rgba(0, 240, 255, 0.3)) drop-shadow(0 0 38px rgba(255, 46, 147, 0.25));
-    }
-
-    .gallery-card {
-      background: linear-gradient(160deg, rgba(25, 27, 54, 0.92), rgba(13, 14, 30, 0.97));
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 18px 40px -22px rgba(0, 0, 0, 0.78);
-      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
-    }
-    .gallery-card:hover {
-      transform: translateY(-6px);
-      border-color: rgba(0, 240, 255, 0.55);
-      box-shadow:
-        0 24px 52px -18px rgba(255, 46, 147, 0.32),
-        0 0 28px -10px rgba(0, 240, 255, 0.35);
+    .saturn-float {
+      animation: saturnFloat 6.5s ease-in-out infinite;
     }
 
-    .btn-vibrant {
-      background-image: linear-gradient(135deg, #FF2E93 0%, #8B5CF6 52%, #00F0FF 100%);
-      background-size: 180% 180%;
-      transition: background-position 0.35s ease, transform 0.2s ease, opacity 0.2s ease;
+    /* Neon gradient CTA */
+    .btn-cosmic {
+      background: linear-gradient(135deg, #22D3EE 0%, #8B5CF6 52%, #EC4899 100%);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
     }
-    .btn-vibrant:hover {
-      background-position: 100% 50%;
-    }
-
-    .hero-reel {
-      opacity: 0;
-      transform: scale(1.05);
-      transition: opacity 1.3s ease-in-out, transform 6.5s ease-out;
-      will-change: opacity, transform;
-    }
-    .hero-reel.is-active {
-      opacity: 0.45;
-      transform: scale(1);
+    .btn-cosmic:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.08);
+      box-shadow: 0 12px 30px -6px rgba(139, 92, 246, 0.55);
     }
 
-    @keyframes reelProgress {
-      from { width: 0%; }
-      to { width: 100%; }
+    /* Audio equalizer bars */
+    @keyframes eqBounce {
+      0%, 100% { height: 22%; }
+      50% { height: 100%; }
     }
-    .reel-progress-fill {
-      width: 0%;
-      height: 100%;
-      background: linear-gradient(90deg, #FF2E93, #8B5CF6, #00F0FF);
+    .eq-bar {
+      animation: eqBounce 0.9s ease-in-out infinite;
     }
-    .reel-tab.is-active .reel-progress-fill {
-      animation: reelProgress 5.5s linear forwards;
-    }
-    .reel-paused .reel-tab.is-active .reel-progress-fill {
+    .eq-paused .eq-bar {
       animation-play-state: paused;
+      height: 25% !important;
     }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #060714; }
+    ::-webkit-scrollbar-thumb { background: #2A3264; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #8B5CF6; }
   </style>
 </head>
-<body class="bg-canvas text-ink antialiased selection:bg-magenta selection:text-white">
-  <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
-    <div class="ambient-orb absolute -top-24 -left-24 w-96 h-96 rounded-full bg-magenta/20 blur-3xl"></div>
-    <div class="ambient-orb absolute top-1/3 -right-24 w-[28rem] h-[28rem] rounded-full bg-cyanGlow/15 blur-3xl" style="animation-delay: -4s;"></div>
-    <div class="ambient-orb absolute -bottom-28 left-1/3 w-96 h-96 rounded-full bg-violetGlow/20 blur-3xl" style="animation-delay: -7s;"></div>
+<body class="cosmic-bg text-ink antialiased selection:bg-violetGlow selection:text-white">
+
+  <!-- Top Utility Bar -->
+  <div class="bg-elevated/90 border-b border-hairline text-xs text-muted">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-cyanGlow animate-pulse"></span>
+        <span>Spacetown2000 Entertainment &bull; Music, Cinema, Fashion &amp; Footwear Division</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="#connect" class="hover:text-cyanGlow transition-colors">Talent Scouting</a>
+        <span class="text-hairline">|</span>
+        <span class="text-silver font-medium">Direct Desk: <span id="top-email-display"></span></span>
+      </div>
+    </div>
   </div>
 
-  <!-- 1. STICKY NAVIGATION BAR -->
-  <header class="sticky top-0 z-50 bg-canvas/85 backdrop-blur-xl border-b border-hairline">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-      <a href="#top" class="flex items-center gap-3 group focus:outline-none">
-        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-slate-800 via-card to-slate-900 border border-slate-400/50 flex items-center justify-center group-hover:border-cyanGlow transition-colors shadow-lg shadow-cyanGlow/15">
-          <svg viewBox="0 0 120 80" class="w-10 h-7" fill="none" xmlns="http://w3.org" aria-label="Spacetown 2000 Saturn Mark">
+  <!-- Sticky Header with Metallic Silver Saturn Emblem -->
+  <header id="top" class="sticky top-0 z-40 bg-canvas/85 backdrop-blur-xl border-b border-hairline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <a href="#spotlight" class="flex items-center gap-3 group focus:outline-none">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-slate-800 via-card to-elevated border border-slate-300/40 flex items-center justify-center shadow-lg group-hover:border-cyanGlow transition-colors">
+          <!-- Header Metallic Silver Saturn Emblem -->
+          <svg viewBox="0 0 80 80" class="w-10 h-10" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Spacetown 2000 Saturn Logo">
             <defs>
-              <linearGradient id="navSilver" x1="0" y1="0" x2="120" y2="80" gradientUnits="userSpaceOnUse">
+              <linearGradient id="hdrSilver" x1="10" y1="8" x2="70" y2="72" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stop-color="#FFFFFF" />
                 <stop offset="45%" stop-color="#CBD5E1" />
-                <stop offset="75%" stop-color="#64748B" />
+                <stop offset="78%" stop-color="#64748B" />
                 <stop offset="100%" stop-color="#F8FAFC" />
               </linearGradient>
-              <radialGradient id="navPlanet" cx="40%" cy="35%" r="60%">
-                <stop offset="0%" stop-color="#94A3B8" />
-                <stop offset="50%" stop-color="#334155" />
-                <stop offset="100%" stop-color="#0F172A" />
-              </radialGradient>
+              <linearGradient id="hdrRing" x1="4" y1="40" x2="76" y2="40" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#22D3EE" />
+                <stop offset="50%" stop-color="#F8FAFC" />
+                <stop offset="100%" stop-color="#EC4899" />
+              </linearGradient>
             </defs>
-            <path d="M12 48 C10 34, 110 18, 108 32" stroke="url(#navSilver)" stroke-width="4" stroke-linecap="round" opacity="0.6" />
-            <circle cx="60" cy="40" r="21" fill="url(#navPlanet)" stroke="url(#navSilver)" stroke-width="2" />
-            <path d="M12 48 C15 62, 112 46, 108 32" stroke="url(#navSilver)" stroke-width="5.5" stroke-linecap="round" />
-            <polygon points="88,28 96,26 93,31 86,32" fill="#00F0FF" />
+            <ellipse cx="40" cy="45" rx="34" ry="11" transform="rotate(-15 40 45)" stroke="url(#hdrRing)" stroke-width="2.5" opacity="0.8" />
+            <circle cx="40" cy="44" r="14.5" fill="#0B0F24" stroke="url(#hdrSilver)" stroke-width="2.4" />
+            <path d="M27.5 40.5C34 43.5 46 43.5 52.5 40.5" stroke="#94A3B8" stroke-width="1.6" stroke-linecap="round" />
+            <!-- Landing pad + spacecraft on upper ring -->
+            <rect x="46" y="25.5" width="13" height="3" rx="1.5" transform="rotate(-15 46 25.5)" fill="#F8FAFC" />
+            <path d="M50.5 23.5L54 18L57.5 22.5L54 25Z" fill="#22D3EE" />
+            <path d="M8 53C22 60 58 55 72 36" stroke="url(#hdrSilver)" stroke-width="3.2" stroke-linecap="round" />
           </svg>
         </div>
         <div class="leading-tight">
-          <span class="block text-base sm:text-lg font-black tracking-tight bg-gradient-to-r from-white via-slate-200 to-slate-400 bg-clip-text text-transparent">
-            SPACETOWN 2000
-          </span>
-          <span class="block text-[10px] font-bold tracking-[0.28em] text-cyanGlow uppercase">
-            Entertainment
-          </span>
+          <span class="block text-sm sm:text-base font-black tracking-[0.14em] silver-emblem-text uppercase">Spacetown 2000</span>
+          <span class="block text-[9px] font-bold tracking-[0.28em] text-slate-300 uppercase">Entertainment</span>
         </div>
       </a>
 
-      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-muted">
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-muted">
+        <a href="#spotlight" class="hover:text-white transition-colors">Spotlight</a>
         <a href="#music" class="hover:text-cyanGlow transition-colors">Music</a>
-        <a href="#movies" class="hover:text-magenta transition-colors">Movies</a>
-        <a href="#fashion" class="hover:text-terracotta transition-colors">Fashion &amp; Athletics</a>
-        <a href="#endorsements" class="hover:text-ink transition-colors">Talent</a>
-        <a href="#connect" class="hover:text-ink transition-colors">Connect</a>
+        <a href="#movies" class="hover:text-violetGlow transition-colors">Movies</a>
+        <a href="#fashion" class="hover:text-magenta transition-colors">Fashion &amp; Sneakers</a>
+        <a href="#connect" class="hover:text-white transition-colors">Connect</a>
       </nav>
 
+      <!-- Cart & Mobile Menu -->
       <div class="flex items-center gap-2.5">
-        <button id="openCartBtn" type="button" class="btn-vibrant inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-white text-xs font-bold tracking-wide shadow-lg shadow-magenta/30">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <button
+          id="open-cart-btn"
+          type="button"
+          class="relative inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-elevated hover:bg-card border border-hairline hover:border-cyanGlow text-sm font-semibold transition-all"
+          aria-label="Open shopping cart"
+        >
+          <svg class="w-4 h-4 text-cyanGlow" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
           </svg>
           <span>Cart</span>
-          <span id="cartCountBadge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-canvas/90 text-cyanGlow text-[11px] font-extrabold">0</span>
+          <span id="cart-count" class="px-2 py-0.5 text-xs font-extrabold rounded-full bg-violetGlow text-white">0</span>
         </button>
 
-        <button id="mobileMenuBtn" type="button" class="md:hidden p-2.5 rounded-full border border-hairline bg-card text-ink hover:border-indigoBrand transition-colors" aria-label="Toggle mobile menu">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          class="md:hidden p-2.5 rounded-xl bg-elevated border border-hairline text-ink"
+          aria-label="Toggle navigation menu"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
           </svg>
         </button>
       </div>
     </div>
 
-    <div id="mobileMenu" class="hidden md:hidden border-t border-hairline bg-card">
-      <div class="px-6 py-4 flex flex-col gap-3 text-sm font-medium text-ink">
-        <a href="#music" class="mobile-nav-link py-1 hover:text-cyanGlow">Music</a>
-        <a href="#movies" class="mobile-nav-link py-1 hover:text-magenta">Movies</a>
-        <a href="#fashion" class="mobile-nav-link py-1 hover:text-terracotta">Fashion &amp; Athletics</a>
-        <a href="#endorsements" class="mobile-nav-link py-1 hover:text-indigoHover">Talent</a>
-        <a href="#connect" class="mobile-nav-link py-1 hover:text-indigoHover">Connect</a>
-      </div>
+    <!-- Mobile Nav Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-hairline bg-card px-4 py-4 space-y-2 text-sm font-semibold">
+      <a href="#spotlight" class="block py-2 px-3 rounded-lg hover:bg-elevated">Spotlight</a>
+      <a href="#music" class="block py-2 px-3 rounded-lg hover:bg-elevated text-cyanGlow">Music</a>
+      <a href="#movies" class="block py-2 px-3 rounded-lg hover:bg-elevated text-violetGlow">Movies</a>
+      <a href="#fashion" class="block py-2 px-3 rounded-lg hover:bg-elevated text-magenta">Fashion &amp; Sneakers</a>
+      <a href="#connect" class="block py-2 px-3 rounded-lg hover:bg-elevated">Connect &amp; Talent Scouting</a>
     </div>
   </header>
 
-  <main id="top">
-    <!-- 2. PARAMOUNT-STYLE CENTERPIECE SATURN HERO SECTION -->
-    <section class="relative min-h-[88vh] flex flex-col items-center justify-center overflow-hidden border-b border-hairline pt-10 pb-24">
-      <div class="absolute inset-0 bg-canvas overflow-hidden">
-        <video id="heroReel0" autoplay muted loop playsinline preload="auto" poster="https://unsplash.com" class="hero-reel is-active absolute inset-0 w-full h-full object-cover">
-          <source src="https://mixkit.co" type="video/mp4" />
+  <!-- FEATURED SPOTLIGHT HERO WITH 3-REEL VIDEO MONTAGE & PARAMOUNT-STYLE SATURN EMBLEM -->
+  <section id="spotlight" class="relative min-h-[86vh] flex items-center overflow-hidden border-b border-hairline">
+    <!-- 3-Reel Video Montage Layers -->
+    <div id="reel-0" class="hero-reel absolute inset-0 transition-opacity duration-1000 opacity-100">
+      <video class="w-full h-full object-cover opacity-55" autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=1600&q=80">
+        <source src="https://assets.mixkit.co/videos/preview/mixkit-dj-playing-music-in-a-club-43474-large.mp4" type="video/mp4" />
+      </video>
+    </div>
+    <div id="reel-1" class="hero-reel absolute inset-0 transition-opacity duration-1000 opacity-0 pointer-events-none">
+      <video class="w-full h-full object-cover opacity-55" autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1600&q=80">
+        <source src="https://assets.mixkit.co/videos/preview/mixkit-cinema-projector-in-a-dark-room-42815-large.mp4" type="video/mp4" />
+      </video>
+    </div>
+    <div id="reel-2" class="hero-reel absolute inset-0 transition-opacity duration-1000 opacity-0 pointer-events-none">
+      <video class="w-full h-full object-cover opacity-55" autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=1600&q=80">
+        <source src="https://assets.mixkit.co/videos/preview/mixkit-woman-posing-for-a-photo-shoot-in-a-studio-42748-large.mp4" type="video/mp4" />
+      </video>
+    </div>
+
+    <!-- Rich Vignette Overlay -->
+    <div class="absolute inset-0 bg-gradient-to-r from-canvas/95 via-canvas/75 to-canvas/45"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 w-full grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <!-- Left Editorial Pitch -->
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-elevated/90 border border-cyanGlow/40 text-cyanGlow text-xs font-bold tracking-wide uppercase">
+          <span class="w-2 h-2 rounded-full bg-magenta animate-ping"></span>
+          Featured Spotlight &bull; Chester Swanson Sr.
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.06]">
+          Global <span class="font-serif italic silver-emblem-text">music, cinema</span> &amp; next-gen commerce.
+        </h1>
+
+        <p class="text-base sm:text-lg text-muted max-w-2xl leading-relaxed">
+          Spacetown2000 Entertainment unites celebrity-endorsed releases, limited merchandise, talent scouting, and a bold footwear vision built to challenge athletic giants on the track, golf course, and gridiron.
+        </p>
+
+        <div class="flex flex-wrap gap-3.5">
+          <a href="#fashion" class="btn-cosmic px-7 py-3.5 rounded-full text-white text-sm font-bold shadow-lg">
+            Shop Featured Drops
+          </a>
+          <a href="#connect" class="px-7 py-3.5 rounded-full bg-card/90 hover:bg-elevated border border-hairline hover:border-silver text-sm font-semibold transition-colors">
+            Talent Scouting &amp; Booking
+          </a>
+        </div>
+
+        <!-- 3-Reel Selector Pills & Playback Controls -->
+        <div class="pt-3 flex flex-wrap items-center gap-2.5">
+          <button type="button" data-reel="0" class="reel-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-cyanGlow text-canvas transition-all">Reel 1: Music</button>
+          <button type="button" data-reel="1" class="reel-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-elevated/90 text-muted border border-hairline hover:text-white transition-all">Reel 2: Movies</button>
+          <button type="button" data-reel="2" class="reel-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-elevated/90 text-muted border border-hairline hover:text-white transition-all">Reel 3: Fashion</button>
+
+          <button id="toggle-play-btn" type="button" class="ml-1 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-card/90 border border-hairline hover:border-cyanGlow transition-colors">
+            Pause Montage
+          </button>
+          <button id="toggle-mute-btn" type="button" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-card/90 border border-hairline hover:border-violetGlow transition-colors">
+            Muted
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Studio Emblem Showcase (Paramount-Inspired Metallic Silver Saturn) -->
+      <div class="lg:col-span-5 flex justify-center">
+        <div class="saturn-float w-full max-w-md rounded-3xl bg-card/80 backdrop-blur-2xl border border-slate-300/35 p-6 sm:p-8 shadow-2xl text-center">
+          <svg viewBox="0 0 420 275" class="w-full h-auto" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Spacetown 2000 Entertainment Metallic Silver Saturn Emblem">
+            <defs>
+              <linearGradient id="heroSilver" x1="40" y1="20" x2="380" y2="250" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFFFFF" />
+                <stop offset="35%" stop-color="#E2E8F0" />
+                <stop offset="72%" stop-color="#64748B" />
+                <stop offset="100%" stop-color="#F8FAFC" />
+              </linearGradient>
+              <radialGradient id="saturnOrb" cx="38%" cy="32%" r="65%">
+                <stop offset="0%" stop-color="#E2E8F0" />
+                <stop offset="48%" stop-color="#334155" />
+                <stop offset="100%" stop-color="#060714" />
+              </radialGradient>
+              <linearGradient id="saturnRing" x1="25" y1="155" x2="395" y2="120" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#22D3EE" />
+                <stop offset="30%" stop-color="#F8FAFC" />
+                <stop offset="72%" stop-color="#CBD5E1" />
+                <stop offset="100%" stop-color="#EC4899" />
+              </linearGradient>
+              <path id="saturnTopArc" d="M 48 112 Q 210 24 372 112" />
+            </defs>
+
+            <!-- Studio Halo -->
+            <circle cx="210" cy="146" r="98" fill="url(#saturnOrb)" opacity="0.22" />
+
+            <!-- Arched Metallic Silver SPACETOWN 2000 -->
+            <text fill="url(#heroSilver)" font-size="25" font-weight="900" letter-spacing="6" font-family="Inter, system-ui, sans-serif">
+              <textPath href="#saturnTopArc" startOffset="50%" text-anchor="middle">SPACETOWN 2000</textPath>
+            </text>
+
+            <!-- Back Ring -->
+            <ellipse cx="210" cy="150" rx="166" ry="42" transform="rotate(-11 210 150)" stroke="url(#saturnRing)" stroke-width="4" opacity="0.78" />
+
+            <!-- Saturn Planet -->
+            <circle cx="210" cy="146" r="56" fill="url(#saturnOrb)" stroke="url(#heroSilver)" stroke-width="3" />
+            <path d="M158 132C190 146 230 146 262 132" stroke="#94A3B8" stroke-width="3" stroke-linecap="round" opacity="0.75" />
+            <path d="M161 156C192 170 228 170 259 156" stroke="#E2E8F0" stroke-width="2.5" stroke-linecap="round" opacity="0.6" />
+
+            <!-- Landing Pad & Spacecraft Silhouette on Upper Ring -->
+            <g transform="translate(279, 93) rotate(-11)">
+              <rect x="-27" y="16" width="54" height="7" rx="3.5" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5" />
+              <line x1="-18" y1="23" x2="-22" y2="29" stroke="#CBD5E1" stroke-width="2" />
+              <line x1="18" y1="23" x2="22" y2="29" stroke="#CBD5E1" stroke-width="2" />
+              <path d="M-15 13L0 2L16 11L12 15L-12 15Z" fill="#22D3EE" stroke="#FFFFFF" stroke-width="1.2" />
+              <circle cx="1" cy="9" r="2.2" fill="#060714" />
+            </g>
+
+            <!-- Sweeping Front Ring -->
+            <path d="M44 174C122 206 298 194 376 130" stroke="url(#heroSilver)" stroke-width="9" stroke-linecap="round" />
+            <path d="M62 180C132 208 288 197 362 139" stroke="#22D3EE" stroke-width="1.8" stroke-linecap="round" opacity="0.8" />
+
+            <!-- ENTERTAINMENT Underneath -->
+            <text x="210" y="250" text-anchor="middle" fill="url(#heroSilver)" font-size="18" font-weight="800" letter-spacing="10.5" font-family="Inter, system-ui, sans-serif">
+              ENTERTAINMENT
+            </text>
+          </svg>
+          <p class="mt-2 text-[11px] font-bold tracking-[0.22em] text-slate-300 uppercase">
+            Official Studio Emblem &bull; Front-Page Edition
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CELEBRITY ENDORSEMENTS STRIP -->
+  <section class="border-b border-hairline bg-card/70 py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div>
+          <p class="text-[11px] font-bold tracking-[0.22em] text-cyanGlow uppercase">Celebrity Influence &amp; Endorsements</p>
+          <h2 class="text-lg sm:text-xl font-extrabold">Cultural Icons Driving Spacetown2000 Drops</h2>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+          <div class="px-4 py-2.5 rounded-2xl bg-elevated border border-hairline">
+            <span class="block font-bold text-white">West Coast Sound</span>
+            <span class="text-muted">Vinyl &amp; Tour Capsule</span>
+          </div>
+          <div class="px-4 py-2.5 rounded-2xl bg-elevated border border-hairline">
+            <span class="block font-bold text-white">Cinema Guild</span>
+            <span class="text-muted">Director Cut Editions</span>
+          </div>
+          <div class="px-4 py-2.5 rounded-2xl bg-elevated border border-hairline">
+            <span class="block font-bold text-white">Runway Collective</span>
+            <span class="text-muted">Editorial Lookbooks</span>
+          </div>
+          <div class="px-4 py-2.5 rounded-2xl bg-elevated border border-hairline">
+            <span class="block font-bold text-white">Pro Turf Lab</span>
+            <span class="text-muted">Track &bull; Golf &bull; Gridiron</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MUSIC SECTION -->
+  <section id="music" class="py-20 border-b border-hairline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="text-xs font-bold tracking-[0.2em] text-cyanGlow uppercase">01 / Music &amp; Audio</span>
+          <h2 class="text-3xl sm:text-4xl font-black mt-1">Artists, Singles &amp; Sound Merch</h2>
+          <p class="text-muted mt-2 max-w-2xl">Stream built-in track previews, explore playlists, and shop artist-endorsed vinyl and apparel.</p>
+        </div>
+
+        <!-- Built-in Audio Preview Bar -->
+        <div class="w-full md:w-96 rounded-2xl bg-card border border-cyanGlow/40 p-4 shadow-lg">
+          <div class="flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <p class="text-[10px] font-bold uppercase tracking-wider text-cyanGlow">Now Previewing</p>
+              <p id="track-title" class="text-sm font-bold truncate">Orbit Over Long Beach &mdash; Snoop Feature</p>
+            </div>
+            <div id="eq-bars" class="eq-paused flex items-end gap-1 h-6 shrink-0">
+              <span class="eq-bar w-1 bg-cyanGlow rounded-full"></span>
+              <span class="eq-bar w-1 bg-violetGlow rounded-full" style="animation-delay:0.15s"></span>
+              <span class="eq-bar w-1 bg-magenta rounded-full" style="animation-delay:0.3s"></span>
+              <span class="eq-bar w-1 bg-cyanGlow rounded-full" style="animation-delay:0.45s"></span>
+            </div>
+          </div>
+          <div class="mt-3 flex items-center gap-2">
+            <button id="audio-toggle-btn" type="button" class="px-3.5 py-1.5 rounded-full bg-cyanGlow text-canvas text-xs font-extrabold">Play</button>
+            <button id="audio-next-btn" type="button" class="px-3.5 py-1.5 rounded-full bg-elevated border border-hairline text-xs font-semibold hover:border-cyanGlow">Next Track</button>
+            <span id="audio-time" class="ml-auto text-xs text-muted font-mono">0:00 / 0:30</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="music-grid" class="grid grid-cols-1 md:grid-cols-3 gap-7"></div>
+    </div>
+  </section>
+
+  <!-- MOVIES SECTION -->
+  <section id="movies" class="py-20 border-b border-hairline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="text-xs font-bold tracking-[0.2em] text-violetGlow uppercase">02 / Movies &amp; Cinema</span>
+          <h2 class="text-3xl sm:text-4xl font-black mt-1">Celebrity Showcases, Trailers &amp; Collectibles</h2>
+          <p class="text-muted mt-2 max-w-2xl">Watch trailer previews, inspect behind-the-scenes releases, and add limited studio editions to your cart.</p>
+        </div>
+        <button id="open-trailer-btn" type="button" class="self-start md:self-auto px-5 py-2.5 rounded-full bg-elevated border border-violetGlow/50 text-sm font-bold text-white hover:bg-violetGlow/20 transition-colors">
+          Watch Featured Trailer Modal
+        </button>
+      </div>
+
+      <div id="movies-grid" class="grid grid-cols-1 md:grid-cols-3 gap-7"></div>
+    </div>
+  </section>
+
+  <!-- FASHION & PERFORMANCE FOOTWEAR SECTION -->
+  <section id="fashion" class="py-20 border-b border-hairline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-8">
+        <span class="text-xs font-bold tracking-[0.2em] text-magenta uppercase">03 / Fashion &amp; Athletic Division</span>
+        <h2 class="text-3xl sm:text-4xl font-black mt-1">Lookbooks, Streetwear &amp; Sneaker Concepts</h2>
+        <p class="text-muted mt-2 max-w-2xl">Editorial model capsules paired with Chester Swanson Sr.&rsquo;s performance footwear concepts for track, golf, and football.</p>
+      </div>
+
+      <!-- Footwear Division Banner -->
+      <div class="mb-10 rounded-3xl bg-gradient-to-r from-elevated via-card to-elevated border border-slate-300/30 p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-xl">
+        <div class="space-y-2 max-w-2xl">
+          <span class="inline-block px-3 py-1 rounded-full bg-cyanGlow/15 border border-cyanGlow/35 text-cyanGlow text-[11px] font-bold uppercase tracking-wider">
+            Saturn Footwear Lab
+          </span>
+          <h3 class="text-xl sm:text-2xl font-extrabold">
+            Built for <span class="silver-emblem-text">Track, Golf &amp; Football</span> Competition
+          </h3>
+          <p class="text-sm text-muted leading-relaxed">
+            Prototype silhouettes combining responsive cushioning, fairway stability, and sprint-ready traction—branded with the Spacetown 2000 metallic silver Saturn mark.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2.5 shrink-0">
+          <span class="px-3.5 py-2 rounded-xl bg-canvas border border-hairline text-xs font-semibold">Track Spikes Concept</span>
+          <span class="px-3.5 py-2 rounded-xl bg-canvas border border-hairline text-xs font-semibold">Golf Tour Silhouette</span>
+          <span class="px-3.5 py-2 rounded-xl bg-canvas border border-hairline text-xs font-semibold">Gridiron Cleat Lab</span>
+        </div>
+      </div>
+
+      <div id="fashion-grid" class="grid grid-cols-1 md:grid-cols-3 gap-7"></div>
+    </div>
+  </section>
+
+  <!-- CONNECT & TALENT SCOUTING SECTION -->
+  <section id="connect" class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <div class="lg:col-span-5 space-y-5">
+        <span class="text-xs font-bold tracking-[0.2em] text-cyanGlow uppercase">Connect &amp; Subscribe</span>
+        <h2 class="text-3xl sm:text-4xl font-black">Talent Scouting, Bookings &amp; VIP Drops</h2>
+        <p class="text-muted leading-relaxed">
+          Artists, filmmakers, models, and footwear designers can pitch directly to Chester Swanson Sr.&rsquo;s desk. Submitting prepares a pre-filled inquiry and opens a confirmation modal with direct mailto support.
+        </p>
+        <div class="rounded-2xl bg-card border border-hairline p-5 space-y-2 text-sm">
+          <p class="font-bold text-white">Direct Routing</p>
+          <p class="text-muted">Recipient: <span id="form-email-display" class="text-cyanGlow font-mono"></span></p>
+          <p class="text-muted">Categories: Music, Movies, Fashion, Sneaker Lab &amp; Newsletter</p>
+        </div>
+      </div>
+
+      <form id="scouting-form" class="lg:col-span-7 rounded-3xl bg-card border border-hairline p-6 sm:p-8 space-y-5 shadow-2xl">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-muted mb-1.5" for="scout-name">Full Name</label>
+            <input id="scout-name" type="text" required placeholder="Jordan Taylor" class="w-full px-4 py-3 rounded-xl bg-canvas border border-hairline focus:border-cyanGlow focus:outline-none text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-muted mb-1.5" for="scout-email">Your Email</label>
+            <input id="scout-email" type="email" required placeholder="jordan@studio.com" class="w-full px-4 py-3 rounded-xl bg-canvas border border-hairline focus:border-cyanGlow focus:outline-none text-sm" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-muted mb-1.5" for="scout-track">Division / Inquiry</label>
+            <select id="scout-track" class="w-full px-4 py-3 rounded-xl bg-canvas border border-hairline focus:border-cyanGlow focus:outline-none text-sm">
+              <option value="Talent Scouting — Music">Talent Scouting — Music</option>
+              <option value="Talent Scouting — Movies / Acting">Talent Scouting — Movies / Acting</option>
+              <option value="Fashion Model / Lookbook">Fashion Model / Lookbook</option>
+              <option value="Performance Footwear / Sneaker Collab">Performance Footwear / Sneaker Collab</option>
+              <option value="Brand Endorsement / Booking">Brand Endorsement / Booking</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-muted mb-1.5" for="scout-link">Portfolio / Social Link</label>
+            <input id="scout-link" type="url" placeholder="https://instagram.com/yourhandle" class="w-full px-4 py-3 rounded-xl bg-canvas border border-hairline focus:border-cyanGlow focus:outline-none text-sm" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-muted mb-1.5" for="scout-message">Pitch or Booking Details</label>
+          <textarea id="scout-message" rows="4" required placeholder="Share your reel, release, or partnership goals with Spacetown2000 Entertainment..." class="w-full px-4 py-3 rounded-xl bg-canvas border border-hairline focus:border-cyanGlow focus:outline-none text-sm"></textarea>
+        </div>
+
+        <label class="flex items-center gap-2.5 text-xs text-muted cursor-pointer">
+          <input id="scout-newsletter" type="checkbox" checked class="rounded border-hairline bg-canvas text-violetGlow focus:ring-0" />
+          <span>Subscribe to Spacetown2000 newsletter alerts for limited drops &amp; premieres.</span>
+        </label>
+
+        <button type="submit" class="btn-cosmic w-full py-3.5 rounded-xl text-white font-extrabold text-sm shadow-lg">
+          Send to Chester Swanson Sr.
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-hairline bg-card/80 py-10 text-sm text-muted">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="font-semibold text-white">Spacetown2000 Entertainment &copy; <span id="year"></span></p>
+      <div class="flex items-center gap-6">
+        <a href="#music" class="hover:text-cyanGlow">Music</a>
+        <a href="#movies" class="hover:text-violetGlow">Movies</a>
+        <a href="#fashion" class="hover:text-magenta">Fashion</a>
+        <a href="#connect" class="hover:text-white">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SLIDE-OVER SHOPPING CART DRAWER -->
+  <div id="cart-backdrop" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex justify-end">
+    <aside class="w-full max-w-md bg-card border-l border-hairline h-full flex flex-col justify-between p-6 shadow-2xl">
+      <div>
+        <div class="flex items-center justify-between pb-4 border-b border-hairline">
+          <h3 class="text-lg font-black">Your Cart</h3>
+          <button id="close-cart-btn" type="button" class="px-3 py-1.5 rounded-lg bg-elevated border border-hairline text-xs font-bold hover:border-cyanGlow">Close</button>
+        </div>
+        <div id="cart-items" class="mt-4 space-y-3 max-h-[58vh] overflow-y-auto pr-1"></div>
+      </div>
+
+      <div class="pt-4 border-t border-hairline space-y-4">
+        <div class="flex items-center justify-between text-base font-extrabold">
+          <span>Subtotal</span>
+          <span id="cart-subtotal" class="text-cyanGlow">$0.00</span>
+        </div>
+        <button id="checkout-btn" type="button" class="btn-cosmic w-full py-3.5 rounded-xl text-white font-extrabold text-sm">
+          Checkout Summary
+        </button>
+        <p id="checkout-status" class="text-xs text-center text-muted hidden"></p>
+      </div>
+    </aside>
+  </div>
+
+  <!-- TRAILER MODAL -->
+  <div id="trailer-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-2xl rounded-3xl bg-card border border-violetGlow/50 p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-black">Spacetown 2000 &mdash; Official Teaser Preview</h3>
+        <button id="close-trailer-btn" type="button" class="px-3 py-1.5 rounded-lg bg-elevated border border-hairline text-xs font-bold">Close</button>
+      </div>
+      <div class="aspect-video rounded-2xl overflow-hidden bg-canvas border border-hairline">
+        <video controls autoplay muted loop class="w-full h-full object-cover" poster="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1200&q=80">
+          <source src="https://assets.mixkit.co/videos/preview/mixkit-cinema-projector-in-a-dark-room-42815-large.mp4" type="video/mp4" />
         </video>
+      </div>
+      <p class="text-sm text-muted">Behind-the-scenes reel featuring indie cinema spotlights, studio sessions, and the Saturn footwear launch.</p>
+    </div>
+  </div>
+
+  <!-- MAILTO CONFIRMATION MODAL -->
+  <div id="mailto-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-lg rounded-3xl bg-card border border-cyanGlow/50 p-6 space-y-4 shadow-2xl">
+      <h3 class="text-xl font-black">Inquiry Ready for Chester Swanson Sr.</h3>
+      <p class="text-sm text-muted">Your scouting/booking brief is formatted for <span id="modal-email-text" class="text-cyanGlow font-semibold"></span>.</p>
+      <pre id="modal-preview-text" class="p-4 rounded-2xl bg-canvas border border-hairline text-xs text-slate-200 whitespace-pre-wrap overflow-x-auto"></pre>
+      <div class="flex flex-wrap gap-3 justify-end">
+        <button id="close-mailto-btn" type="button" class="px-4 py-2.5 rounded-xl bg-elevated border border-hairline text-xs font-bold">Close</button>
+        <a id="mailto-launch-link" href="#" class="btn-cosmic px-5 py-2.5 rounded-xl text-white text-xs font-extrabold">Open Email Client</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CLIENT CONFIGURATION — Edit Chester Swanson Sr.'s email address here
+    // =========================================================================
+    const CHESTER_EMAIL = 'bookings@spacetown2000.com';
+
+    document.getElementById('top-email-display').textContent = CHESTER_EMAIL;
+    document.getElementById('form-email-display').textContent = CHESTER_EMAIL;
+    document.getElementById('modal-email-text').textContent = CHESTER_EMAIL;
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // =========================================================================
+    // CATALOG DATA (Music, Movies, Fashion & Performance Footwear)
+    // =========================================================================
+    const CATALOG = {
+      music: [
+        {
+          id: 'm-snoop-vinyl',
+          title: 'West Coast Orbit — Snoop Tribute LP',
+          subtitle: '180g Silver Splatter Vinyl',
+          price: 38.0,
+          sizes: ['LP', 'Deluxe Box'],
+          image: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=900&q=80',
+        },
+        {
+          id: 'm-synth-hoodie',
+          title: 'Midnight Studio Tour Hoodie',
+          subtitle: 'Heavyweight Fleece + Saturn Crest',
+          price: 95.0,
+          sizes: ['S', 'M', 'L', 'XL'],
+          image: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=900&q=80',
+        },
+        {
+          id: 'm-vip-pass',
+          title: 'Soundcheck & Vinyl Bundle',
+          subtitle: 'Signed Sleeve + Digital Master',
+          price: 64.0,
+          sizes: ['Standard', 'Signed'],
+          image: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=900&q=80',
+        },
+      ],
+      movies: [
+        {
+          id: 'c-director-tee',
+          title: 'Paramount-Style Premiere Tee',
+          subtitle: 'Cinema Guild Limited Edition',
+          price: 52.0,
+          sizes: ['S', 'M', 'L', 'XL'],
+          image: 'https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=900&q=80',
+        },
+        {
+          id: 'c-bts-book',
+          title: 'Spacetown Reels Hardcover',
+          subtitle: 'Behind-the-Scenes Stills & Essays',
+          price: 75.0,
+          sizes: ['Hardcover'],
+          image: 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=900&q=80',
+        },
+        {
+          id: 'c-cap',
+          title: 'Director Set Snapback',
+          subtitle: 'Metallic Silver Saturn Embroidery',
+          price: 44.0,
+          sizes: ['One Size'],
+          image: 'https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=900&q=80',
+        },
+      ],
+      fashion: [
+        {
+          id: 'f-saturn-track',
+          title: 'Saturn Sprint 2000 Sneaker Concept',
+          subtitle: 'Track & Field Performance Prototype',
+          price: 185.0,
+          sizes: ['8', '9', '10', '11', '12'],
+          image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=80',
+        },
+        {
+          id: 'f-golf-tour',
+          title: 'Fairway Orbit Golf Trainer',
+          subtitle: 'Spikeless Tour Grip + Silver Trim',
+          price: 195.0,
+          sizes: ['8', '9', '10', '11', '12'],
+          image: 'https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?auto=format&fit=crop&w=900&q=80',
+        },
+        {
+          id: 'f-gridiron-jacket',
+          title: 'Runway & Gridiron Varsity Jacket',
+          subtitle: 'Wool Body + Leather Sleeves',
+          price: 260.0,
+          sizes: ['S', 'M', 'L', 'XL'],
+          image: 'https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=900&q=80',
+        },
+      ],
+    };
+
+    const ALL_ITEMS = [...CATALOG.music, ...CATALOG.movies, ...CATALOG.fashion];
+
+    function renderGrid(containerId, items, accentClass) {
+      const el = document.getElementById(containerId);
+      el.innerHTML = items.map((item) => `
+        <article class="rounded-3xl bg-card border border-hairline overflow-hidden flex flex-col justify-between hover:border-slate-300/50 transition-all shadow-lg">
+          <div>
+            <div class="aspect-[4/3] overflow-hidden bg-elevated">
+              <img
+                src="${item.image}"
+                alt="${item.title}"
+                class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                onerror="this.src='https://placehold.co/800x600/0D1026/CBD5E1?text=Spacetown+2000'"
+              />
+            </div>
+            <div class="p-5 space-y-2">
+              <p class="text-[11px] font-bold uppercase tracking-wider ${accentClass}">${item.subtitle}</p>
+              <div class="flex items-start justify-between gap-3">
+                <h3 class="text-base font-extrabold leading-snug">${item.title}</h3>
+                <span class="text-base font-black text-white shrink-0">$${item.price.toFixed(0)}</span>
+              </div>
+            </div>
+          </div>
+          <div class="px-5 pb-5 pt-2 flex items-center gap-2.5">
+            <select id="size-${item.id}" class="px-3 py-2.5 rounded-xl bg-canvas border border-hairline text-xs font-bold focus:border-cyanGlow focus:outline-none">
+              ${item.sizes.map((s) => `<option value="${s}">${s}</option>`).join('')}
+            </select>
+            <button
+              type="button"
+              onclick="addToCart('${item.id}')"
+              class="btn-cosmic flex-1 py-2.5 px-4 rounded-xl text-white text-xs font-extrabold"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    renderGrid('music-grid', CATALOG.music, 'text-cyanGlow');
+    renderGrid('movies-grid', CATALOG.movies, 'text-violetGlow');
+    renderGrid('fashion-grid', CATALOG.fashion, 'text-magenta');
+
+    // =========================================================================
+    // SHOPPING CART STATE & DRAWER
+    // =========================================================================
+    let cart = [];
+
+    function addToCart(itemId) {
+      const product = ALL_ITEMS.find((i) => i.id === itemId);
+      if (!product) return;
+      const sizeEl = document.getElementById(`size-${itemId}`);
+      const size = sizeEl ? sizeEl.value : 'Standard';
+
+      const existing = cart.find((c) => c.id === itemId && c.size === size);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...product, size, qty: 1 });
+      }
+      updateCartUI();
+      openCart();
+    }
+
+    function updateQty(index, delta) {
+      if (!cart[index]) return;
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) cart.splice(index, 1);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const count = cart.reduce((sum, item) => sum + item.qty, 0);
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      document.getElementById('cart-count').textContent = count;
+      document.getElementById('cart-subtotal').textContent = `$${subtotal.toFixed(2)}`;
+
+      const list = document.getElementById('cart-items');
+      if (cart.length === 0) {
+        list.innerHTML = '<p class="text-sm text-muted py-10 text-center">Your Spacetown2000 cart is currently empty.</p>';
+        return;
+      }
+
+      list.innerHTML = cart.map((item, idx) => `
+        <div class="rounded-2xl bg-canvas border border-hairline p-3.5 flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <p class="text-sm font-bold truncate">${item.title}</p>
+            <p class="text-xs text-muted">Size: ${item.size} &bull; $${item.price.toFixed(2)}</p>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="updateQty(${idx}, -1)" class="w-7 h-7 rounded-lg bg-elevated border border-hairline font-bold">-</button>
+            <span class="w-6 text-center text-xs font-extrabold">${item.qty}</span>
+            <button type="button" onclick="updateQty(${idx}, 1)" class="w-7 h-7 rounded-lg bg-elevated border border-hairline font-bold">+</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    const cartBackdrop = document.getElementById('cart-backdrop');
+    function openCart() { cartBackdrop.classList.remove('hidden'); }
+    function closeCart() { cartBackdrop.classList.add('hidden'); }
+
+    document.getElementById('open-cart-btn').addEventListener('click', openCart);
+    document.getElementById('close-cart-btn').addEventListener('click', closeCart);
+    cartBackdrop.addEventListener('click', (e) => { if (e.target === cartBackdrop) closeCart(); });
+
+    document.getElementById('checkout-btn').addEventListener('click', () => {
+      const status = document.getElementById('checkout-status');
+      status.classList.remove('hidden');
+      if (cart.length === 0) {
+        status.textContent = 'Add merchandise first to generate a checkout summary.';
+        return;
+      }
+      const total = cart.reduce((s, i) => s + i.price * i.qty, 0).toFixed(2);
+      status.textContent = `Order summary ready ($${total}). Connect Stripe/Shopify in GitHub when launching live payments.`;
+    });
+
+    updateCartUI();
+
+    // =========================================================================
+    // 3-REEL VIDEO MONTAGE CONTROLS
+    // =========================================================================
+    const reelEls = [0, 1, 2].map((i) => document.getElementById(`reel-${i}`));
+    const reelVideos = reelEls.map((el) => el.querySelector('video'));
+    const reelPills = Array.from(document.querySelectorAll('.reel-pill'));
+    let activeReel = 0;
+    let isPlaying = true;
+    let isMuted = true;
+    let reelTimer = null;
+
+    function setReel(index) {
+      activeReel = index % reelEls.length;
+      reelEls.forEach((el, i) => {
+        const active = i === activeReel;
+        el.classList.toggle('opacity-100', active);
+        el.classList.toggle('opacity-0', !active);
+        el.classList.toggle('pointer-events-none', !active);
+      });
+      reelPills.forEach((pill, i) => {
+        const active = i === activeReel;
+        pill.className = active
+          ? 'reel-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-cyanGlow text-canvas transition-all'
+          : 'reel-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-elevated/90 text-muted border border-hairline hover:text-white transition-all';
+      });
+    }
+
+    function startReelCycle() {
+      clearInterval(reelTimer);
+      reelTimer = setInterval(() => {
+        if (isPlaying) setReel(activeReel + 1);
+      }, 6000);
+    }
+
+    reelPills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        setReel(Number(pill.dataset.reel));
+        startReelCycle();
+      });
+    });
+
+    const playBtn = document.getElementById('toggle-play-btn');
+    playBtn.addEventListener('click', () => {
+      isPlaying = !isPlaying;
+      reelVideos.forEach((v) => (isPlaying ? v.play().catch(() => {}) : v.pause()));
+      playBtn.textContent = isPlaying ? 'Pause Montage' : 'Play Montage';
+    });
+
+    const muteBtn = document.getElementById('toggle-mute-btn');
+    muteBtn.addEventListener('click', () => {
+      isMuted = !isMuted;
+      reelVideos.forEach((v) => (v.muted = isMuted));
+      muteBtn.textContent = isMuted ? 'Muted' : 'Sound On';
+    });
+
+    startReelCycle();
+
+    // =========================================================================
+    // AUDIO PREVIEW SIMULATOR (NO EXTERNAL AUDIO FILES REQUIRED)
+    // =========================================================================
+    const TRACKS = [
+      'Orbit Over Long Beach — Snoop Feature',
+      'Saturn Rings (Midnight Remix) — Spacetown Sound',
+      'Silver Track Anthem — Studio Master',
+    ];
+    let trackIndex = 0;
+    let audioPlaying = false;
+    let audioSec = 0;
+
+    const audioBtn = document.getElementById('audio-toggle-btn');
+    const audioNext = document.getElementById('audio-next-btn');
+    const trackTitle = document.getElementById('track-title');
+    const audioTime = document.getElementById('audio-time');
+    const eqBars = document.getElementById('eq-bars');
+
+    function updateTrackLabel() {
+      trackTitle.textContent = TRACKS[trackIndex];
+      audioTime.textContent = `0:${String(audioSec).padStart(2, '0')} / 0:30`;
+    }
+
+    setInterval(() => {
+      if (!audioPlaying) return;
+      audioSec = (audioSec + 1) % 31;
+      updateTrackLabel();
+    }, 1000);
+
+    audioBtn.addEventListener('click', () => {
+      audioPlaying = !audioPlaying;
+      audioBtn.textContent = audioPlaying ? 'Pause' : 'Play';
+      eqBars.classList.toggle('eq-paused', !audioPlaying);
+    });
+
+    audioNext.addEventListener('click', () => {
+      trackIndex = (trackIndex + 1) % TRACKS.length;
+      audioSec = 0;
+      updateTrackLabel();
+    });
+
+    // =========================================================================
+    // MODALS (TRAILER & MAILTO SCOUTING BRIEF)
+    // =========================================================================
+    const trailerModal = document.getElementById('trailer-modal');
+    document.getElementById('open-trailer-btn').addEventListener('click', () => trailerModal.classList.remove('hidden'));
+    document.getElementById('close-trailer-btn').addEventListener('click', () => trailerModal.classList.add('hidden'));
+
+    const mailtoModal = document.getElementById('mailto-modal');
+    document.getElementById('close-mailto-btn').addEventListener('click', () => mailtoModal.classList.add('hidden'));
+
+    document.getElementById('scouting-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('scout-name').value.trim();
+      const email = document.getElementById('scout-email').value.trim();
+      const track = document.getElementById('scout-track').value;
+      const link = document.getElementById('scout-link').value.trim() || 'N/A';
+      const message = document.getElementById('scout-message').value.trim();
+      const newsletter = document.getElementById('scout-newsletter').checked ? 'Yes' : 'No';
+
+      const subject = encodeURIComponent(`Spacetown2000 Inquiry: ${track} — ${name}`);
+      const bodyPlain = [
+        `Name: ${name}`,
+        `Email: ${email}`,
+        `Division: ${track}`,
+        `Portfolio/Link: ${link}`,
+        `Newsletter Opt-In: ${newsletter}`,
+        ``,
+        `Message:`,
+        message,
+      ].join('\n');
+
+      document.getElementById('modal-preview-text').textContent = bodyPlain;
+      document.getElementById('mailto-launch-link').href =
+        `mailto:${encodeURIComponent(CHESTER_EMAIL)}?subject=${subject}&body=${encodeURIComponent(bodyPlain)}`;
+      mailtoModal.classList.remove('hidden');
+    });
+
+    // Mobile menu toggle
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+  </script>
+</body>
+</html>
